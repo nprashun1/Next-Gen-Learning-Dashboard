@@ -43,7 +43,7 @@ Aetheria splits operations cleanly to maximize performance, SEO ranking, and dat
 
 ---
 
-## 📊 Database Setup & Supabase Integration
+## Database Setup & Supabase Integration
 
 We use the standard `@supabase/supabase-js` client wrapper to retrieve course data securely.
 
@@ -65,7 +65,7 @@ We use the standard `@supabase/supabase-js` client wrapper to retrieve course da
 
 ---
 
-## ✨ Animation & Interaction Specifications
+## Animation & Interaction Specifications
 
 Our animations are optimized to look incredibly fluid and feel premium:
 
@@ -89,32 +89,10 @@ In `Sidebar.tsx`, the active tab background uses a single shared `layoutId="acti
 
 ---
 
-## 💅 Visual Aesthetics & Responsive Grid Layouts
+## Visual Aesthetics & Responsive Grid Layouts
 * **Theme**: Cyberpunk-inspired dark-mode only (rich black background `#050507` combined with translucent slate cards `#0f0f14a6`).
 * **Accent Meshes**: Course cards display radial glow filters on hover depending on their thematic colors (cyan, purple, emerald, or orange).
 * **Responsive Reflows**:
   * **Desktop (>1024px)**: Full Bento Grid layout. Left sidebar is fully expanded.
   * **Tablet (768px - 1024px)**: Left sidebar collapses into clean icon shortcuts. The Bento Grid adjusts to a robust 2-column format.
   * **Mobile (<768px)**: The left sidebar folds away and mounts as a floating bottom navigation bar with glassmorphism. The Bento Grid cascades into a single, highly readable vertical column.
-
----
-
-## 🎓 Junior/Fresher Interview Prep Q&A
-*Study these 5 questions before your interview to blow the technical review team away!*
-
-### Q1: Why did you choose to use Next.js Server Components (RSC) to query Supabase?
-> **Answer**: "Security and performance. Querying databases requires API credentials. If we made client-side calls directly, we would expose our Supabase public keys and schema to the browser. By fetching data inside a Server Component, all SQL querying happens securely on the server. Furthermore, RSCs deliver pre-rendered HTML to the browser, significantly accelerating the First Contentful Paint (FCP) and boosting SEO."
-
-### Q2: What is 'Cumulative Layout Shift' (CLS), and how did you guarantee a score of zero?
-> **Answer**: "CLS measures how much elements move around on screen while a page loads. Standard websites trigger shifts when loading elements pushing content downward. I avoided this by:
-> 1. Creating a pixel-perfect **Skeleton Loader (`loading.tsx`)** that matches the exact grid spacing and dimensions of the final dashboard.
-> 2. Restricting Framer Motion animations to **GPU-accelerated properties** (`transform: scale/translate` and `opacity`) which do not alter the physical document flow or trigger browser layout paints."
-
-### Q3: How does the Framer Motion `layoutId` prop work in the sidebar?
-> **Answer**: "Under the hood, when multiple elements share the same `layoutId` across renders, Framer Motion performs a layout animation (FLIP technique: First, Last, Invert, Play). It detects that the layout bubble has changed parents, calculates the difference in dimensions/coordinates, and plays a smooth CSS transform animation to seamlessly glide it from the old item to the new one."
-
-### Q4: How does your database error-handling strategy function?
-> **Answer**: "It follows a fail-safe defensive design. The server page wraps the Supabase query inside a `try/catch` block. If the credentials are not found, or the database throws a network exception, the server catches it, logs a detailed error console, and returns a high-fidelity mock course dataset. This guarantees that the user always gets a working, beautiful application with visual feedback (a connection badge/alert) instead of a crashed white screen."
-
-### Q5: How did you implement Tailwind CSS v4's custom colors and variables?
-> **Answer**: "Tailwind CSS v4 introduces a streamlined CSS-first configuration. Instead of a separate `tailwind.config.js` file, we configure our custom variables inside `globals.css` using the standard `@theme` block. I defined custom radial backing meshes and glow classes directly in the CSS, enabling instant, highly performant class selectors like `shimmer-glow` and `glass-card`!"
